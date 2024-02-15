@@ -1,3 +1,39 @@
-Welcome to the Cutie-Roto wiki!
+# Documentation
 
-I will put documentation here.
+
+## Overview
+Cutie-Roto can assist in rotoscoping characters and objects from video clips. The general workflow is to load a short video clip, and then define a mask by clicking on the image, then propagate the mask across the other frames. Then you can go to a few frames where the mask did not propagate well, and make corrections to the mask. You can also commit these frames to the applications memory, so it can use these as reference when you propagate again. In an ideal case, annotating just a few frames can provide a usable mask across your entire video clip. Once you are satisfied with the result, you can export it as a video.
+
+## Installation (Windows)
+Download the latest version from [Releases](https://github.com/Zarxrax/Cutie-Roto/releases).
+You want to download the 'Cutie-Roto-x.x.x.zip' file listed under Assets. NOT the source code.
+After downloading the zip file, you will need to extract it to a convenient location on your PC. Note that you will need at least 5-10 GB of available space.
+After extracting the zip file, go into the Cutie-Roto folder and run 'install_dependencies.bat'. It will provide you a choice between installing the CPU version, and the CUDA version which is optimized for Nvidia GPUs. The CUDA version is significantly faster, so please select that option if you have an Nvidia GPU. You can always run this script again and select a different option later if you need to.
+It may take some time while the dependencies are downloaded and installed. 
+The application is portable and everything is stored within the Cutie-Roto folder, so simply deleting the folder will "uninstall" it. Note that python may cache some of the downloaded dependencies on your primary drive.
+Once the dependencies are installed, you can launch the application by running the file 'run_gui.bat'.
+The first time you launch it, some additional files will be downloaded.
+
+## Launching Cutie-Roto and Loading a video
+When you run the file 'run_gui.bat' to launch Cutie-Roto, the Launcher will appear. Here you can select the video file that you want to work on. 
+Cutie-Roto does not have a built in trimmer, so you should trim your video down to a short clip (typically a single shot without cuts) prior to loading it. Some sample clips are included in the "examples" folder, so you can get started right away.
+Cutie-Roto will automatically create a workspace for each video you load. Each workspace stores the individual video frames, masks, and other intermediate files that might be created. 
+Because the workspace is based on the video's filename, please avoid working on multiple files that have the same name. You can delete any workspace folders that you no longer need, or if you want to completely reset your work on a file.
+Once you press the 'Start' button to load a file, it will begin extracting the video frames and then open the main application window.
+
+
+## Additional tips
+When the main application launches, you have a timeline where you can view all of the frames of the video. You can create a mask on a frame by left clicking to add areas to the mask (highlighted in red), or right click to remove areas from the mask. If you are satisfied with how a mask looks, press the 'commit to permanent memory' button to store this frame in the application's memory, so it can be used to help mask other frames. Use the propagate forward and backward buttons to propagate the mask onto additional frames in the video.
+
+You can import masks created in external software by clicking the 'import mask' button. The mask should be a black and white image file, with white indicating the object to be masked. The mask will be loaded onto the frame that is currently displayed, and it will automatically be committed to memory.
+
+If you want to erase all masked frames and start over, just go to the first frame and press 'Reset frame', then press 'Reset all memory'. Finally, click 'full propagate' to remove the masks from all remaining frames.
+
+Once you have finished masking your clip, press the 'Export as video' button to create a video file that can be brought back into another application. Various image sequences will also be created in the workspace folder.
+
+Keyboard Shortcuts:
+Left/Right: Previous/Next frame
+Space: Play video
+Backspace: Reset mask on current frame
+Plus/Minus: Zoom in/out on the minimap
+Enter: Commit the current frame to memory
