@@ -35,6 +35,21 @@ Because the workspace is based on the video's filename, please avoid working on 
 
 Once you press the 'Start' button to load a file, it will begin extracting the video frames and then open the main application window.
 
+## Creating a mask
+To create a mask on a frame, simply left click to select areas that you want to be in the mask, and right click to select areas that should not be masked.
+
+If you are not getting a good result after several clicks, it may be best to click "reset frame" and try again.
+
+If you are masking anime images, change the "click segmentation model" to "Anime". This may or may not work better for certain clips.
+
+It is sometimes not possible to make very fine changes to the mask. In some cases you may be better off creating a very accurate mask in an external application and then importing it.
+
+## Propagating the mask
+After creating a mask on at least one frame, click "Full Propagate" to propagate the mask across the video.
+
+Make adjustments to the masks of some frames, and click "commit to permanent memory" to store those masks in the application's memory. Then run propagation again. 
+
+Currently, propagating over a frame does not respect the manual changes that you made to the mask. I hope to improve this in the future.
 
 ## Additional tips
 When the main application launches, you have a timeline where you can view all of the frames of the video. You can create a mask on a frame by left clicking to add areas to the mask (highlighted in red), or right click to remove areas from the mask. If you are satisfied with how a mask looks, press the 'commit to permanent memory' button to store this frame in the application's memory, so it can be used to help mask other frames. Use the propagate forward and backward buttons to propagate the mask onto additional frames in the video.
