@@ -1,6 +1,5 @@
 # Documentation
 
-
 ## Overview
 Cutie-Roto can assist in rotoscoping characters and objects from video clips. 
 
@@ -49,18 +48,20 @@ After creating a mask on at least one frame, click "Full Propagate" to propagate
 
 Make adjustments to the masks of some frames, and click "commit to permanent memory" to store those masks in the application's memory. Then run propagation again. 
 
-Currently, propagating over a frame does not respect the manual changes that you made to the mask. I hope to improve this in the future.
+## Current issues / warnings
+The refine edges option in the export video dialog should only be used after running a full propagation. Refine edges uses soft masks that are only generated/updated upon propagation. Also, the first frame will appear low resolution.
+
+Currently, propagating over a frame does not respect the manual changes that you made to the mask. For example, if you edit a frame's mask and commit it to permanent memory, and then run propagation over that frame, the propagation may make the mask on that frame worse.
+
 
 ## Additional tips
-When the main application launches, you have a timeline where you can view all of the frames of the video. You can create a mask on a frame by left clicking to add areas to the mask (highlighted in red), or right click to remove areas from the mask. If you are satisfied with how a mask looks, press the 'commit to permanent memory' button to store this frame in the application's memory, so it can be used to help mask other frames. Use the propagate forward and backward buttons to propagate the mask onto additional frames in the video.
-
 You can import masks created in external software by clicking the 'import mask' button. The mask should be a black and white image file, with white indicating the object to be masked. The mask will be loaded onto the frame that is currently displayed, and it will automatically be committed to memory.
 
 If you want to erase all masked frames and start over, just go to the first frame and press 'Reset frame', then press 'Reset all memory'. Finally, click 'full propagate' to remove the masks from all remaining frames.
 
 Once you have finished masking your clip, press the 'Export as video' button to create a video file that can be brought back into another application. Various image sequences will also be created in the workspace folder.
 
-Keyboard Shortcuts:
+## Keyboard Shortcuts:
 - Left/Right: Previous/Next frame
 - Space: Play video
 - Backspace: Reset mask on current frame
