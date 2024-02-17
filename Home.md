@@ -48,6 +48,8 @@ After creating a mask on at least one frame, click "Full Propagate" to propagate
 
 Make adjustments to the masks of some frames, and click "commit to permanent memory" to store those masks in the application's memory. Then run propagation again. 
 
+The "processing quality" setting effects the accuracy of the propagation. Higher quality settings have a significant impact on the amount of VRAM used, and VRAM usage increases with the length of the clip. You may be able to get away with using higher settings for short clips.
+
 ## Current issues / warnings
 The refine edges option in the export video dialog should only be used after running a full propagation. Refine edges uses soft masks that are only generated/updated upon propagation. Also, the first frame will appear low resolution.
 
