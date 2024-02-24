@@ -69,3 +69,8 @@ Once you have finished masking your clip, press the 'Export as video' button to 
 - Backspace: Reset mask on current frame
 - Plus/Minus: Zoom in/out on the minimap
 - Enter: Commit the current frame to memory
+
+## Config file
+There is a configuration file located at cutie\config\gui_config.yaml
+
+This file allows changing some of the advanced settings and defaults.
