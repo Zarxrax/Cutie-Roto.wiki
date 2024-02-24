@@ -50,8 +50,18 @@ Make adjustments to the masks of some frames, and click "commit to permanent mem
 
 The "processing quality" setting effects the accuracy of the propagation. Higher quality settings have a significant impact on the amount of VRAM used, and VRAM usage increases with the length of the clip. You may be able to get away with using higher settings for short clips.
 
+## Exporting
+Once you have propagated masks across all frames and updated the masks to your liking, you can export the result by clicking the "Export as video" button. 
+
+There are three export types available: Matte, Composite on Alpha, and Composite on Green Screen.
+- Matte simply exports a black and white matte. This option provides the most flexibility when taking it back into another application for compositing.
+- Composite on Alpha will export the video with the background removed and with an alpha channel. This lets you easily place it on top of a new background in an editing application.
+- Composite on Green Screen will export the video against a solid green background. This option is not recommended, aside from being able to better visualize the mask or to quickly show it to another person.
+
+The "refine edges" checkbox will soften the edges of the mask. It is generally recommended to enable this. However, this should only be used if you have run a full propagation immediately prior to exporting. This option utilizes soft masks that are only created or updated when each frame is propagated.
+
 ## Current issues / warnings
-The refine edges option in the export video dialog should only be used after running a full propagation. Refine edges uses soft masks that are only generated/updated upon propagation. Also, the first frame will appear low resolution.
+The refine edges option in the export video dialog should only be used after running a full propagation. Refine edges uses soft masks that are only generated/updated upon propagation. Also the soft mask for the very first frame will be low quality. A workaround for that is to then go to frame 1 and propagate backward.
 
 Currently, propagating over a frame does not respect the manual changes that you made to the mask. For example, if you edit a frame's mask and commit it to permanent memory, and then run propagation over that frame, the propagation may make the mask on that frame worse.
 
