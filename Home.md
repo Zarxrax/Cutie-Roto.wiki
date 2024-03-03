@@ -24,6 +24,9 @@ Once the dependencies are installed, you can launch the application by running t
 
 The first time you launch it, some additional files will be downloaded.
 
+## Updating
+Updating to the latest version is simple. In most cases you can simply download the latest release, and extract the files over the existing ones. In some cases it may be necessary to delete the existing version and install again as described above, but I will try to mention this in the changelog when appropriate.
+
 ## Launching Cutie-Roto and Loading a video
 When you run the file 'run_gui.bat' to launch Cutie-Roto, the Launcher will appear. Here you can select the video file that you want to work on. 
 Cutie-Roto does not have a built in trimmer, so you should trim your video down to a short clip (typically a single shot without cuts) prior to loading it. Some sample clips are included in the "examples" folder, so you can get started right away.
@@ -41,12 +44,19 @@ If you are not getting a good result after several clicks, it may be best to cli
 
 If you are masking anime images, change the "click segmentation model" to "Anime". This may or may not work better for certain clips.
 
-It is sometimes not possible to make very fine changes to the mask. In some cases you may be better off creating a very accurate mask in an external application and then importing it.
+It is sometimes not possible to make very fine changes to the mask. For best results, it is recommended to creating an accurate mask in an external application and then import it.
+
+## Importing masks
+You can import masks created in external software by clicking the 'import masks' button. The mask should be a black and white image file, with white indicating the object to be masked. You can select either a single mask, or multiple masks. 
+
+The file names of each mask will be scanned for numbers to determine which frame number to load the mask into. For example, a file named "mask02.png" will be loaded at frame 2. Please avoid using any other numbers in the file names. Multiple numbers, such as "mask1_02.png" is ambiguous and may not get loaded to the frame that you intended.
+
+If you load a single mask, and no number is detected, it will be loaded into the currently displayed frame. 
+
+Loading a single mask will automatically be committed to memory. Loading multiple masks will prompt you to ask if they should all be committed to memory.
 
 ## Propagating the mask
 After creating a mask on at least one frame, click "Full Propagate" to propagate the mask across the video.
-
-Make adjustments to the masks of some frames, and click "commit to permanent memory" to store those masks in the application's memory. Then run propagation again. 
 
 The "processing quality" setting effects the accuracy of the propagation. Higher quality settings have a significant impact on the amount of VRAM used, and VRAM usage increases with the length of the clip. You may be able to get away with using higher settings for short clips.
 
@@ -63,22 +73,21 @@ The "refine edges" checkbox will soften the edges of the mask. It is generally r
 ## Current issues / warnings
 The refine edges option in the export video dialog should only be used after running a full propagation. Refine edges uses soft masks that are only generated/updated upon propagation. Also the soft mask for the very first frame will be low quality. A workaround for that is to then go to frame 1 and propagate backward.
 
-Currently, propagating over a frame does not respect the manual changes that you made to the mask. For example, if you edit a frame's mask and commit it to permanent memory, and then run propagation over that frame, the propagation may make the mask on that frame worse.
-
+Currently, propagating over a frame does not respect the manual changes that you made to the mask. For example, if you edit a frame's mask and commit it to permanent memory, and then run propagation over that frame, the propagation may make changes to that mask.
 
 ## Additional tips
-You can import masks created in external software by clicking the 'import mask' button. The mask should be a black and white image file, with white indicating the object to be masked. The mask will be loaded onto the frame that is currently displayed, and it will automatically be committed to memory.
-
 If you want to erase all masked frames and start over, just go to the first frame and press 'Reset frame', then press 'Reset all memory'. Finally, click 'full propagate' to remove the masks from all remaining frames.
 
-Once you have finished masking your clip, press the 'Export as video' button to create a video file that can be brought back into another application. Various image sequences will also be created in the workspace folder.
+For best results, create accurate masks in an external application and then import them. The interactive segmentation model used when you click on the frames is sometimes unable to handle small and detailed areas.
 
 ## Keyboard Shortcuts:
+- Ctrl+Z: Undo the last click when masking a frame
 - Left/Right: Previous/Next frame
 - Space: Play video
 - Backspace: Reset mask on current frame
 - Plus/Minus: Zoom in/out on the minimap
-- Enter: Commit the current frame to memory
+- Enter: Commit the current frame to permanent memory
+- F1: Open this help page
 
 ## Config file
 There is a configuration file located at cutie\config\gui_config.yaml
